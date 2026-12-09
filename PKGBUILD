@@ -8,24 +8,24 @@
 # Hardening patches from Trivalent: https://github.com/secureblue/Trivalent
 
 pkgname=chromium
-pkgver=158.0.8127.107
+pkgver=159.0.8154.58
 pkgrel=1
 _launcher_ver=8
 
 # Official Chromium toolchain revisions:
 #   tools/clang/scripts/update.py -> CLANG_REVISION / CLANG_SUB_REVISION
 #   tools/rust/update_rust.py     -> RUST_REVISION  / RUST_SUB_REVISION
-_clang_rev=llvmorg-24-init-14453-ge063be79
+_clang_rev=llvmorg-24-init-17044-gc3223914
 _clang_sub=1
-_rust_rev=8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c
-_rust_sub=1
+_rust_rev=96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9
+_rust_sub=4
 _clang_pkg="${_clang_rev}-${_clang_sub}"
 _rust_pkg="${_rust_rev}-${_rust_sub}-${_clang_rev}"
 _clang_tarball="clang-${_clang_pkg}.tar.xz"
 _rust_tarball="rust-toolchain-${_rust_pkg}.tar.xz"
 
 # Trivalent hardening patches (https://github.com/secureblue/Trivalent)
-_trivalent_commit=803798c049c0b80bf8ddda1ae19db4262feb216a
+_trivalent_commit=523aa7568bf7b2e39a859f51afc2c752659a12a4
 
 pkgdesc="A web browser built for speed, simplicity, and security"
 arch=('x86_64')
@@ -105,11 +105,11 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         chromium-153-hermetic-python.patch
         chromium-158-revert-gn-check-includes.patch
         glibc-2.42-baud-rate-fix.patch)
-sha256sums=('660ab903396da3b8fbcbf3a19cc14843ba50925aeb4a2ec9d7d0885cfa94d6a6'
-            '0b76afc1a29b0583f7723e966b9b65a22b15d8fdcd38e7c567ae32343c68944d'
-            '3f62ea86b027923b1fce17ac2ef002d1788b608245003440b46558a8e735b83d'
+sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
+            '4312432fd57f94766b62264161ec4afabeaca066fc812cf038efa88c154ef4da'
+            '93a64626620085b45dd8da96dea87cd8699ac78188bd2968eb0164a917d86820'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
-            'cbe079ff3d96605d560fdf1559952c9eed765491bbeb90059a65462cb9d20e80'
+            'a9aa433932aedb398a04c4fef72bf40675cec5cc3fad044f60a3ae9def560997'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'ebf74154266d0b6d6cc957c413f845052c5fcfce7745befb8821595cdf3f7d49'
@@ -170,6 +170,7 @@ prepare() {
              -not -path '*/fedora/*' \
              -not -path '*/fixes/*' \
              -not -path '*/branding/*' \
+             -not -name '0313-Cap-navigator.languages-at-the-MaxAcceptLanguage-set.patch' \
              -print0 | sort -z)
 
   # ---------------------------------------------------------------------
