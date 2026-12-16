@@ -8,7 +8,7 @@
 # Hardening patches from Trivalent: https://github.com/secureblue/Trivalent
 
 pkgname=chromium
-pkgver=159.0.8154.58
+pkgver=159.0.8154.107
 pkgrel=1
 _launcher_ver=8
 
@@ -25,7 +25,7 @@ _clang_tarball="clang-${_clang_pkg}.tar.xz"
 _rust_tarball="rust-toolchain-${_rust_pkg}.tar.xz"
 
 # Trivalent hardening patches (https://github.com/secureblue/Trivalent)
-_trivalent_commit=523aa7568bf7b2e39a859f51afc2c752659a12a4
+_trivalent_commit=276432d2fe50152142213606f006b5fe5aab9cdd
 
 pkgdesc="A web browser built for speed, simplicity, and security"
 arch=('x86_64')
@@ -105,11 +105,11 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         chromium-153-hermetic-python.patch
         chromium-158-revert-gn-check-includes.patch
         glibc-2.42-baud-rate-fix.patch)
-sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
+sha256sums=('393c87b5e5d2d7c4a4ee6c2f69bdb744ae4b08c5edce2b66c206028010f1eff7'
             '4312432fd57f94766b62264161ec4afabeaca066fc812cf038efa88c154ef4da'
             '93a64626620085b45dd8da96dea87cd8699ac78188bd2968eb0164a917d86820'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
-            'a9aa433932aedb398a04c4fef72bf40675cec5cc3fad044f60a3ae9def560997'
+            '795bc3af581c8d7a50c371130e6f132dc14cc652e9f579b13e97dcf982949287'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'ebf74154266d0b6d6cc957c413f845052c5fcfce7745befb8821595cdf3f7d49'
